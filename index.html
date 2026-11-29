@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get Well Soon, Woyoy! 💖</title>
+  <title>Get Well Soon, Woyoy!</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -100,7 +100,9 @@
       pointer-events: none;
       animation: floatUpFade 0.8s ease-out forwards;
       z-index: 9999;
-      font-size: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #db2777;
     }
 
     /* Efek Foto Terbang ke Atas & Makin Buram di Stage 6 */
@@ -155,12 +157,12 @@
       photos: [
         {
           src: "assets/images/ftw1.jpeg",
-          caption: "Favoritku ✨",
-          note: "Inget nggak pas hari ini? Cepet sembuh ya biar kita bisa jalan-jalan & foto-foto lagi kayak gini!"
+          caption: "Favoritku",
+          note: "Inget nggak pas hari ini? Cepet sembuh ya biar kita bisa jalan-jalan dan foto-foto lagi kayak gini!"
         },
         {
           src: "assets/images/ftw2.jpeg",
-          caption: "Partner Gabut 💖",
+          caption: "Partner Gabut",
           note: "Kalau kamu sakit, rasanya sepi banget. Jangan bandel, rajin minum air putih biar cepet sehat!"
         }
       ],
@@ -181,7 +183,7 @@
 
       // Path Video & Lagu Khusus Stage 6
       videoSrc: "assets/videos/vdw.mp4",
-      videoCaption: "Ada sedikit penyemangat buat Woyoy biar langsung seger 🎥💕",
+      videoCaption: "Ada sedikit penyemangat buat Woyoy biar langsung seger",
       audioSrc: "assets/audio/auw.mpeg"
     };
   </script>
@@ -193,17 +195,17 @@
         Stage 1 / 7
       </span>
       <button onclick="toggleSound()" id="sound-btn" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-700 px-2.5 py-1 rounded-full transition" title="Toggle Sound Effect & Lagu">
-        🔊 SFX: ON
+        SFX: ON
       </button>
     </div>
 
     <!-- Health Bar Hati -->
-    <div class="flex items-center gap-1" id="health-bar" title="Level Kesembuhan Woyoy">
-      <span class="text-lg transition-transform duration-300">❤️</span>
-      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
-      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
-      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
-      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
+    <div class="flex items-center gap-1 text-pink-500 font-bold" id="health-bar" title="Level Kesembuhan Woyoy">
+      <span class="text-lg transition-transform duration-300">&hearts;</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">&hearts;</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">&hearts;</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">&hearts;</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">&hearts;</span>
     </div>
   </header>
 
@@ -214,23 +216,25 @@
          PAGE 1: OPENING & TOMBOL KABUR
          ========================================== -->
     <section id="page-1" class="page-section active glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
-      <div class="text-6xl mb-4 animate-float">🧸💊</div>
+      <div class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-pink-600 text-xs font-bold tracking-wider uppercase mb-4 animate-float">
+        PAKET PENYEMANGAT
+      </div>
       <h1 class="text-2xl sm:text-3xl font-bold text-pink-600 mb-2">
         Halo, <span class="pacar-name">Woyoy</span>!
       </h1>
       <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
-        Katanya ada yang lagi tumbang & nggak enak badan nih? Sebelum buka paket penyemangat ini, janji dulu ya mau nurut dan cepet sembuh!
+        Katanya ada yang lagi tumbang dan nggak enak badan nih? Sebelum buka paket penyemangat ini, janji dulu ya mau nurut dan cepet sembuh!
       </p>
 
       <div id="runaway-msg" class="h-6 text-xs font-semibold text-purple-600 mb-3 italic"></div>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[110px] relative">
         <button onclick="playPop(); goToPage(2)" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg shadow-pink-300/50 transform active:scale-95 transition z-10">
-          Siap! Mau Sembuh 💖
+          Siap! Mau Sembuh
         </button>
 
         <button id="btn-kabur" onmouseover="moveRunawayBtn()" onclick="moveRunawayBtn()" class="px-5 py-3 rounded-2xl bg-slate-200 text-slate-600 font-medium text-sm transition-all duration-200">
-          Males Ah, Mau Bandel 😝
+          Males Ah, Mau Bandel
         </button>
       </div>
     </section>
@@ -239,7 +243,9 @@
          PAGE 2: MOOD & SYMPTOM CHECK-IN
          ========================================== -->
     <section id="page-2" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
-      <div class="text-5xl mb-3">🩺💭</div>
+      <div class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase mb-3">
+        CHECK-IN KONDISI
+      </div>
       <h2 class="text-xl sm:text-2xl font-bold text-purple-700 mb-1">
         Gimana rasanya sekarang?
       </h2>
@@ -249,23 +255,23 @@
 
       <div class="grid grid-cols-2 gap-3 mb-5">
         <button onclick="selectMood(this, 'Sakit Perut', 'Sini rebahan dulu, jangan makan yang pedes-pedes atau asem dulu ya. Biar Tugeek yang urusin!')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
-          😣 Sakit Perut
+          Sakit Perut
         </button>
         <button onclick="selectMood(this, 'Pusing Banget', 'Merem dulu sebentar, jauh-jauh dari layar HP abis ini. Sini aku pijitin kepalanya~')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
-          😵‍💫 Pusing Banget
+          Pusing Banget
         </button>
         <button onclick="selectMood(this, 'Udah Lumayan Seger', 'Nah gitu dong! Pertahanin ya, jangan lupa minum air putih hangat yang banyak.')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
-          🩹 Udah Lumayan
+          Udah Lumayan
         </button>
-        <button onclick="selectMood(this, 'Kangen Tugeek', 'Padahal barengan tiap hari lho, masih aja kangen! Sini peluk dulu~ 🥰')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
-          ❤️ Kangen Tugeek
+        <button onclick="selectMood(this, 'Kangen Tugeek', 'Padahal barengan tiap hari lho, masih aja kangen! Sini peluk dulu~')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+          Kangen Tugeek
         </button>
       </div>
 
       <div id="mood-response" class="hidden bg-pink-50 border border-pink-200 rounded-2xl p-3.5 text-sm text-pink-700 font-medium mb-5"></div>
 
       <button id="btn-next-2" disabled onclick="playPop(); goToPage(3)" class="w-full py-3.5 rounded-2xl bg-slate-300 text-slate-500 font-semibold transition cursor-not-allowed">
-        Pilih Dulu Ya 👆
+        Pilih Dulu Ya
       </button>
     </section>
 
@@ -274,15 +280,15 @@
          ========================================== -->
     <section id="page-3" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
       <h2 class="text-xl sm:text-2xl font-bold text-pink-600 mb-1">
-        Terapi Usap Kepala & Pijit! 💆‍♂️✨
+        Terapi Usap Kepala & Pijit!
       </h2>
       <p class="text-xs sm:text-sm text-slate-500 mb-5">
-        Tap karakter di bawah berkali-kali sampai energi sembuhnya penuh 100%!
+        Tap tombol di bawah berkali-kali sampai energi sembuhnya penuh 100%!
       </p>
 
       <div class="my-4 flex flex-col items-center justify-center">
-        <button id="tap-character" onclick="handleCareTap(event)" class="w-32 h-32 rounded-full bg-gradient-to-tr from-pink-200 to-purple-200 border-4 border-white shadow-xl flex items-center justify-center text-6xl transform active:scale-90 transition cursor-pointer">
-          🥺
+        <button id="tap-character" onclick="handleCareTap(event)" class="w-32 h-32 rounded-full bg-gradient-to-tr from-pink-200 to-purple-200 border-4 border-white shadow-xl flex items-center justify-center text-2xl font-bold text-pink-700 transform active:scale-90 transition cursor-pointer">
+          TAP!
         </button>
         <span class="text-xs text-purple-600 font-semibold mt-3" id="tap-hint">Tap aku! (0 / 15)</span>
       </div>
@@ -292,7 +298,7 @@
       </div>
 
       <button id="btn-next-3" disabled onclick="playPop(); goToPage(4)" class="w-full py-3.5 rounded-2xl bg-slate-300 text-slate-500 font-semibold transition cursor-not-allowed">
-        Penuhin Dulu Energinya 🔒
+        Penuhin Dulu Energinya
       </button>
     </section>
 
@@ -306,7 +312,7 @@
             <p class="font-bold text-base text-pink-600">KLINIK TUGEEK</p>
             <p class="text-[11px] text-slate-500">Spesialis Mengobati Sakit Perut & Pusing</p>
           </div>
-          <span class="text-2xl">⚕️</span>
+          <span class="text-xs font-bold px-2 py-0.5 rounded bg-pink-100 text-pink-600">Rx</span>
         </div>
 
         <div class="space-y-1.5 mb-4 text-xs">
@@ -329,7 +335,7 @@
       </div>
 
       <button onclick="playPop(); goToPage(5)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition">
-        Siap Laksanakan Dok! 🫡➔
+        Siap Laksanakan Dok!
       </button>
     </section>
 
@@ -338,7 +344,7 @@
          ========================================== -->
     <section id="page-5" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
       <h2 class="text-xl sm:text-2xl font-bold text-purple-700 mb-1">
-        Penyemangat Buat Kamu 📸
+        Penyemangat Buat Kamu
       </h2>
       <p class="text-xs sm:text-sm text-slate-500 mb-5">
         Coba tap fotonya buat baca pesan rahasia di baliknya!
@@ -349,7 +355,7 @@
       </div>
 
       <button onclick="playPop(); goToPage(6)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition">
-        Lihat Kejutan Berikutnya 🎥➔
+        Lihat Kejutan Berikutnya
       </button>
     </section>
 
@@ -358,10 +364,10 @@
          ========================================== -->
     <section id="page-6" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
       <h2 class="text-xl sm:text-2xl font-bold text-pink-600 mb-1">
-        Biar Senyum Dulu! 🎬💖
+        Biar Senyum Dulu!
       </h2>
       <p id="video-caption-text" class="text-xs sm:text-sm text-slate-500 mb-4">
-        Ada sedikit penyemangat buat Woyoy biar langsung seger 🎥💕
+        Ada sedikit penyemangat buat Woyoy biar langsung seger
       </p>
 
       <div class="rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-slate-900 mb-5">
@@ -377,7 +383,7 @@
       </audio>
 
       <button onclick="playCelebration(); goToPage(7)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition">
-        Ambil Hadiah Sembuh 🎁➔
+        Ambil Hadiah Sembuh
       </button>
     </section>
 
@@ -385,7 +391,9 @@
          PAGE 7: KUPON MANJA & LAPOR WHATSAPP
          ========================================== -->
     <section id="page-7" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
-      <div class="text-4xl mb-2">🎟️💝</div>
+      <div class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase mb-2">
+        REWARD KESEMBUHAN
+      </div>
       <h2 class="text-xl sm:text-2xl font-bold text-purple-700 mb-1">
         Kupon Manja Khusus <span class="pacar-name">Woyoy</span>
       </h2>
@@ -395,39 +403,39 @@
 
       <div class="space-y-3 mb-6 text-left">
         <!-- Kupon 1 -->
-        <div onclick="claimVoucher(this, 'Kupon Jajan Makanan/Minuman Favorit Pas Sembuh')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50/80 hover:bg-pink-100/80 transition flex items-center justify-between">
+        <div onclick="claimVoucher(this, 'Kupon Jajan Makanan atau Minuman Favorit Pas Sembuh')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50/80 hover:bg-pink-100/80 transition flex items-center justify-between">
           <div>
-            <p class="font-bold text-pink-700 text-sm">🍜 Kupon Jajan Bebas</p>
+            <p class="font-bold text-pink-700 text-sm">Kupon Jajan Bebas</p>
             <p class="text-xs text-slate-600">Bebas minta dibeliin makanan favorit pas udah sehat!</p>
           </div>
           <span class="voucher-badge text-xs font-bold px-3 py-1 rounded-full bg-pink-500 text-white">PILIH</span>
         </div>
 
         <!-- Kupon 2 -->
-        <div onclick="claimVoucher(this, 'Kupon Ditemenin Main Roblox / Nonton Seharian')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/80 hover:bg-purple-100/80 transition flex items-center justify-between">
+        <div onclick="claimVoucher(this, 'Kupon Ditemenin Main Roblox atau Nonton Seharian')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/80 hover:bg-purple-100/80 transition flex items-center justify-between">
           <div>
-            <p class="font-bold text-purple-700 text-sm">🎮 Kupon Ditemenin Full</p>
+            <p class="font-bold text-purple-700 text-sm">Kupon Ditemenin Full</p>
             <p class="text-xs text-slate-600">Ditemenin main Roblox, ngobrol, atau nonton bareng.</p>
           </div>
           <span class="voucher-badge text-xs font-bold px-3 py-1 rounded-full bg-purple-500 text-white">PILIH</span>
         </div>
 
         <!-- Kupon 3 -->
-        <div onclick="claimVoucher(this, 'Kupon Pijat & Usap Kepala Sepuasnya')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/80 hover:bg-amber-100/80 transition flex items-center justify-between">
+        <div onclick="claimVoucher(this, 'Kupon Pijat dan Usap Kepala Sepuasnya')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/80 hover:bg-amber-100/80 transition flex items-center justify-between">
           <div>
-            <p class="font-bold text-amber-700 text-sm">💆‍♂️ Kupon Manja Maksimal</p>
-            <p class="text-xs text-slate-600">Gratis pijat pundak & usap kepala.</p>
+            <p class="font-bold text-amber-700 text-sm">Kupon Manja Maksimal</p>
+            <p class="text-xs text-slate-600">Gratis pijat pundak dan usap kepala.</p>
           </div>
           <span class="voucher-badge text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-white">PILIH</span>
         </div>
       </div>
 
       <button onclick="sendToWhatsApp()" class="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-300/50 flex items-center justify-center gap-2 transition transform active:scale-95">
-        <span>Kirim Laporan & Kupon ke Tugeek 💬</span>
+        <span>Kirim Laporan & Kupon ke Tugeek</span>
       </button>
 
       <button onclick="goToPage(1)" class="mt-4 text-xs text-slate-400 hover:text-pink-500 underline">
-        Ulangi dari awal ↺
+        Ulangi dari awal
       </button>
     </section>
 
@@ -435,7 +443,7 @@
 
   <!-- FOOTER -->
   <footer class="mt-4 text-center text-xs text-slate-500 relative z-10">
-    Dibuat khusus penuh cinta buat <span class="font-semibold text-pink-600 pacar-name">Woyoy</span> 💖
+    Dibuat khusus penuh cinta buat <span class="font-semibold text-pink-600 pacar-name">Woyoy</span>
   </footer>
 
   <!-- =========================================================
@@ -445,7 +453,7 @@
     let currentPage = 1;
     const totalPages = 7;
     let selectedMood = "Belum dipilih";
-    let selectedVoucher = "Kupon Peluk & Pijit Tugeek";
+    let selectedVoucher = "Kupon Peluk dan Pijit Tugeek";
     let tapCount = 0;
     const maxTaps = 15;
     let soundEnabled = true;
@@ -493,7 +501,7 @@
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
-      document.getElementById('sound-btn').innerText = soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      document.getElementById('sound-btn').innerText = soundEnabled ? "SFX: ON" : "SFX: OFF";
       const audioEl = document.getElementById('stage6-audio');
       if (!soundEnabled) {
         audioEl.pause();
@@ -587,7 +595,7 @@
               <p class="text-xs font-bold text-slate-600 mt-1">${photo.caption} <span class="text-[10px] font-normal text-pink-400">(Tap!)</span></p>
             </div>
             <div class="flip-card-back bg-gradient-to-br from-pink-100 to-purple-100 p-5 flex flex-col items-center justify-center border-2 border-pink-200">
-              <span class="text-2xl mb-2">💌</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-pink-600 mb-2">PESAN RAHASIA</span>
               <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">${photo.note}</p>
             </div>
           </div>
@@ -639,10 +647,10 @@
     }
 
     const runawayTexts = [
-      "Eits nggak bisa! Harus sembuh! 😝",
+      "Eits nggak bisa! Harus sembuh!",
       "Tombolnya rusak, pencet yang pink aja~",
-      "Nggak boleh bandel woyyy! 😤",
-      "Wlee nggak kena! Pencet 'Siap' dong 💖",
+      "Nggak boleh bandel woyyy!",
+      "Wlee nggak kena! Pencet 'Siap' dong",
       "Aku bilangin dokter cinta lho!"
     ];
     function moveRunawayBtn() {
@@ -670,7 +678,7 @@
 
       const nextBtn = document.getElementById('btn-next-2');
       nextBtn.disabled = false;
-      nextBtn.innerText = "Lanjut ke Terapi ✨➔";
+      nextBtn.innerText = "Lanjut ke Terapi ->";
       nextBtn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition cursor-pointer";
     }
 
@@ -679,11 +687,11 @@
       tapCount++;
       playTone(400 + (tapCount * 30), 'sine', 0.1);
 
-      const emojis = ['💖', '✨', '🌸', '💊', '🥰'];
+      const words = ['+1', 'Sayang', 'Sembuh', 'Sehat', 'Semangat'];
       const particle = document.createElement('div');
       particle.className = 'tap-particle';
-      particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-      particle.style.left = `${e.clientX - 12}px`;
+      particle.innerText = words[Math.floor(Math.random() * words.length)];
+      particle.style.left = `${e.clientX - 18}px`;
       particle.style.top = `${e.clientY - 12}px`;
       document.body.appendChild(particle);
       setTimeout(() => particle.remove(), 800);
@@ -693,17 +701,17 @@
       document.getElementById('tap-hint').innerText = `Energi Sembuh: ${pct}% (${tapCount}/${maxTaps})`;
 
       const charEl = document.getElementById('tap-character');
-      if (tapCount < 5) charEl.innerText = "🥺";
-      else if (tapCount < 10) charEl.innerText = "😊";
-      else if (tapCount < 15) charEl.innerText = "🥰";
+      if (tapCount < 5) charEl.innerText = "TAP!";
+      else if (tapCount < 10) charEl.innerText = "LAGI!";
+      else if (tapCount < 15) charEl.innerText = "DIKIT!";
       else {
-        charEl.innerText = "🤩";
-        document.getElementById('tap-hint').innerText = "Yeay! Energi sembuh penuh 100%! 🎉";
+        charEl.innerText = "FULL!";
+        document.getElementById('tap-hint').innerText = "Yeay! Energi sembuh penuh 100%!";
         playCelebration();
 
         const nextBtn = document.getElementById('btn-next-3');
         nextBtn.disabled = false;
-        nextBtn.innerText = "Buka Resep Dokter 🩺➔";
+        nextBtn.innerText = "Buka Resep Dokter ->";
         nextBtn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition cursor-pointer";
       }
     }
@@ -718,18 +726,15 @@
       });
 
       cardEl.classList.add('ring-4', 'ring-pink-400', 'bg-white');
-      cardEl.querySelector('.voucher-badge').innerText = "DIPILIH ✓";
+      cardEl.querySelector('.voucher-badge').innerText = "DIPILIH";
     }
 
     function sendToWhatsApp() {
       playCelebration();
-      const moodClean = selectedMood.replace(/[^\w\s/()-]/gi, '').trim();
-      const voucherClean = selectedVoucher.replace(/[^\w\s/()-]/gi, '').trim();
-
-      const pesan = `Halo Tugeek! Aku (${CONFIG.namaPacar}) udah selesai buka web Get Well Soon-nya <3\n\n` +
-                    `- Kondisi sekarang: *${moodClean}*\n` +
-                    `- Kupon yang aku claim: *${voucherClean}*\n\n` +
-                    `Makasih ya udah dibikinin web gemes ini! ^_^`;
+      const pesan = `Halo Tugeek! Aku (${CONFIG.namaPacar}) udah selesai buka web Get Well Soon-nya\n\n` +
+                    `- Kondisi sekarang: *${selectedMood}*\n` +
+                    `- Kupon yang aku claim: *${selectedVoucher}*\n\n` +
+                    `Makasih ya udah dibikinin web gemes ini!`;
       
       const url = `https://wa.me/${CONFIG.nomorWA}?text=${encodeURIComponent(pesan)}`;
       window.open(url, '_blank');
