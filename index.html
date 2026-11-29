@@ -106,34 +106,34 @@
     /* Efek Foto Terbang ke Atas & Makin Buram di Stage 6 */
     @keyframes floatUpBlur {
       0% {
-        transform: translateY(15vh) rotate(var(--rot-start)) scale(0.85);
+        transform: translateY(20vh) rotate(var(--rot-start)) scale(0.9);
         opacity: 0;
         filter: blur(0px);
       }
       15% {
-        opacity: 0.92;
+        opacity: 0.95;
         filter: blur(0px);
       }
       55% {
-        opacity: 0.65;
+        opacity: 0.7;
         filter: blur(3px);
       }
       100% {
-        transform: translateY(-115vh) rotate(var(--rot-end)) scale(1.1);
+        transform: translateY(-120vh) rotate(var(--rot-end)) scale(1.12);
         opacity: 0;
         filter: blur(10px);
       }
     }
     .floating-photo-item {
       position: fixed;
-      bottom: -140px;
+      bottom: -220px;
       pointer-events: none;
       z-index: 1;
       animation: floatUpBlur var(--dur) linear forwards;
       background: white;
-      padding: 6px 6px 18px 6px;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px rgba(219, 39, 119, 0.18);
+      padding: 8px 8px 26px 8px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.22);
     }
   </style>
 </head>
@@ -143,13 +143,13 @@
   <div id="floating-photos-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
 
   <!-- =========================================================
-       KONFIGURASI DATA (SUDAH SESUAI FOLDER ASSETS KAMU)
+       KONFIGURASI DATA (EDIT NOMOR WA KAMU DI SINI)
        ========================================================= -->
   <script>
     const CONFIG = {
       namaPacar: "Woyoy",
       // Ganti dengan nomor WA kamu (awali dengan 62, tanpa tanda + atau 0)
-      nomorWA: "6287730609573", 
+      nomorWA: "6281234567890", 
       
       // 2 Foto Polaroid di Stage 5
       photos: [
@@ -248,16 +248,16 @@
       </p>
 
       <div class="grid grid-cols-2 gap-3 mb-5">
-        <button onclick="selectMood(this, 'Sakit Perut 😣', 'Sini rebahan dulu, jangan makan yang pedes-pedes atau asem dulu ya. Biar Tugeek yang urusin!')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+        <button onclick="selectMood(this, 'Sakit Perut', 'Sini rebahan dulu, jangan makan yang pedes-pedes atau asem dulu ya. Biar Tugeek yang urusin!')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
           😣 Sakit Perut
         </button>
-        <button onclick="selectMood(this, 'Pusing Banget 😵‍💫', 'Merem dulu sebentar, jauh-jauh dari layar HP abis ini. Sini aku pijitin kepalanya~')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+        <button onclick="selectMood(this, 'Pusing Banget', 'Merem dulu sebentar, jauh-jauh dari layar HP abis ini. Sini aku pijitin kepalanya~')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
           😵‍💫 Pusing Banget
         </button>
-        <button onclick="selectMood(this, 'Udah Lumayan Seger 🩹', 'Nah gitu dong! Pertahanin ya, jangan lupa minum air putih hangat yang banyak.')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+        <button onclick="selectMood(this, 'Udah Lumayan Seger', 'Nah gitu dong! Pertahanin ya, jangan lupa minum air putih hangat yang banyak.')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
           🩹 Udah Lumayan
         </button>
-        <button onclick="selectMood(this, 'Kangen Tugeek ❤️', 'Padahal barengan tiap hari lho, masih aja kangen! Sini peluk dulu~ 🥰')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+        <button onclick="selectMood(this, 'Kangen Tugeek', 'Padahal barengan tiap hari lho, masih aja kangen! Sini peluk dulu~ 🥰')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
           ❤️ Kangen Tugeek
         </button>
       </div>
@@ -354,7 +354,7 @@
     </section>
 
     <!-- ==========================================
-         PAGE 6: VIDEO KITA BERDUA + LAGU + FOTO TERBANG
+         PAGE 6: VIDEO AUTOPLAY + LAGU TETAP NYALA + FOTO TERBANG
          ========================================== -->
     <section id="page-6" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
       <h2 class="text-xl sm:text-2xl font-bold text-pink-600 mb-1">
@@ -365,7 +365,7 @@
       </p>
 
       <div class="rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-slate-900 mb-5">
-        <video id="couple-video" controls playsinline class="w-full max-h-[340px] object-contain mx-auto">
+        <video id="couple-video" controls playsinline loop muted class="w-full max-h-[340px] object-contain mx-auto">
           <source src="assets/videos/vdw.mp4" type="video/mp4">
           Browser kamu tidak mendukung pemutar video.
         </video>
@@ -395,7 +395,7 @@
 
       <div class="space-y-3 mb-6 text-left">
         <!-- Kupon 1 -->
-        <div onclick="claimVoucher(this, 'Kupon Jajan Makanan/Minuman Favorit Pas Sembuh 🍜🧋')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50/80 hover:bg-pink-100/80 transition flex items-center justify-between">
+        <div onclick="claimVoucher(this, 'Kupon Jajan Makanan/Minuman Favorit Pas Sembuh')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50/80 hover:bg-pink-100/80 transition flex items-center justify-between">
           <div>
             <p class="font-bold text-pink-700 text-sm">🍜 Kupon Jajan Bebas</p>
             <p class="text-xs text-slate-600">Bebas minta dibeliin makanan favorit pas udah sehat!</p>
@@ -404,7 +404,7 @@
         </div>
 
         <!-- Kupon 2 -->
-        <div onclick="claimVoucher(this, 'Kupon Ditemenin Main Roblox / Nonton Seharian 🎮🍿')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/80 hover:bg-purple-100/80 transition flex items-center justify-between">
+        <div onclick="claimVoucher(this, 'Kupon Ditemenin Main Roblox / Nonton Seharian')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/80 hover:bg-purple-100/80 transition flex items-center justify-between">
           <div>
             <p class="font-bold text-purple-700 text-sm">🎮 Kupon Ditemenin Full</p>
             <p class="text-xs text-slate-600">Ditemenin main Roblox, ngobrol, atau nonton bareng.</p>
@@ -413,7 +413,7 @@
         </div>
 
         <!-- Kupon 3 -->
-        <div onclick="claimVoucher(this, 'Kupon Pijat & Usap Kepala Sepuasnya 💆‍♂️💖')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/80 hover:bg-amber-100/80 transition flex items-center justify-between">
+        <div onclick="claimVoucher(this, 'Kupon Pijat & Usap Kepala Sepuasnya')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/80 hover:bg-amber-100/80 transition flex items-center justify-between">
           <div>
             <p class="font-bold text-amber-700 text-sm">💆‍♂️ Kupon Manja Maksimal</p>
             <p class="text-xs text-slate-600">Gratis pijat pundak & usap kepala.</p>
@@ -445,7 +445,7 @@
     let currentPage = 1;
     const totalPages = 7;
     let selectedMood = "Belum dipilih";
-    let selectedVoucher = "Kupon Peluk & Pijit Tugeek 💖";
+    let selectedVoucher = "Kupon Peluk & Pijit Tugeek";
     let tapCount = 0;
     const maxTaps = 15;
     let soundEnabled = true;
@@ -497,12 +497,12 @@
       const audioEl = document.getElementById('stage6-audio');
       if (!soundEnabled) {
         audioEl.pause();
-      } else if (currentPage === 6 && document.getElementById('couple-video').paused) {
+      } else if (currentPage === 6) {
         audioEl.play().catch(() => {});
       }
     }
 
-    // Spawner Foto Terbang Memburam (Khusus Stage 6)
+    // Spawner Foto Terbang Memburam (Ukuran Besar: 130px - 185px)
     function spawnFloatingPhoto() {
       const layer = document.getElementById('floating-photos-layer');
       if (!layer || CONFIG.floatingPhotos.length === 0) return;
@@ -513,11 +513,11 @@
       const wrapper = document.createElement('div');
       wrapper.className = 'floating-photo-item';
 
-      const leftPos = Math.random() * 88;
-      const size = Math.floor(Math.random() * 35) + 65;
-      const duration = (Math.random() * 4) + 7;
-      const rotStart = Math.floor(Math.random() * 30) - 15;
-      const rotEnd = rotStart + (Math.random() > 0.5 ? 20 : -20);
+      const leftPos = Math.random() * 82;
+      const size = Math.floor(Math.random() * 55) + 130;
+      const duration = (Math.random() * 4) + 8;
+      const rotStart = Math.floor(Math.random() * 26) - 13;
+      const rotEnd = rotStart + (Math.random() > 0.5 ? 18 : -18);
 
       wrapper.style.left = `${leftPos}%`;
       wrapper.style.width = `${size}px`;
@@ -527,7 +527,7 @@
 
       const img = document.createElement('img');
       img.src = src;
-      img.className = 'w-full aspect-square object-cover rounded-md';
+      img.className = 'w-full aspect-square object-cover rounded-lg';
       img.onerror = () => wrapper.remove();
 
       wrapper.appendChild(img);
@@ -541,9 +541,9 @@
     function startFloatingPhotos() {
       stopFloatingPhotos();
       for (let i = 0; i < 6; i++) {
-        setTimeout(() => spawnFloatingPhoto(), i * 350);
+        setTimeout(() => spawnFloatingPhoto(), i * 400);
       }
-      floatingInterval = setInterval(spawnFloatingPhoto, 650);
+      floatingInterval = setInterval(spawnFloatingPhoto, 750);
     }
 
     function stopFloatingPhotos() {
@@ -563,20 +563,17 @@
       const audioEl = document.getElementById('stage6-audio');
       
       videoEl.querySelector('source').src = CONFIG.videoSrc;
+      videoEl.muted = true;
       videoEl.load();
 
       audioEl.querySelector('source').src = CONFIG.audioSrc;
-      audioEl.volume = 0.6;
+      audioEl.volume = 0.75;
       audioEl.load();
 
-      // Saat video diputar, pause lagunya supaya tidak tabrakan
       videoEl.addEventListener('play', () => {
-        audioEl.pause();
-      });
-
-      // Confetti otomatis saat video selesai
-      videoEl.addEventListener('ended', () => {
-        playCelebration();
+        if (soundEnabled && audioEl.paused) {
+          audioEl.play().catch(() => {});
+        }
       });
 
       const grid = document.getElementById('polaroid-grid');
@@ -602,7 +599,6 @@
       const videoEl = document.getElementById('couple-video');
       const audioEl = document.getElementById('stage6-audio');
 
-      // Hentikan video, lagu, & foto terbang saat keluar dari Stage 6
       if (currentPage === 6) {
         videoEl.pause();
         audioEl.pause();
@@ -614,11 +610,12 @@
       document.getElementById(`page-${pageNum}`).classList.add('active');
       currentPage = pageNum;
 
-      // Putar lagu & jalankan foto terbang otomatis saat masuk Stage 6
       if (pageNum === 6) {
         startFloatingPhotos();
+        videoEl.currentTime = 0;
+        videoEl.play().catch(err => console.log("Video autoplay dicegah browser:", err));
         if (soundEnabled) {
-          audioEl.play().catch(err => console.log("Autoplay dicegah browser:", err));
+          audioEl.play().catch(err => console.log("Audio autoplay dicegah browser:", err));
         }
       }
 
@@ -726,10 +723,13 @@
 
     function sendToWhatsApp() {
       playCelebration();
-      const pesan = `Halo Tugeek! Aku (${CONFIG.namaPacar}) udah selesai buka web Get Well Soon-nya 💖\n\n` +
-                    `• Kondisi sekarang: *${selectedMood}*\n` +
-                    `• Kupon yang aku claim: *${selectedVoucher}*\n\n` +
-                    `Makasih ya udah dibikinin web gemes ini! 🥰`;
+      const moodClean = selectedMood.replace(/[^\w\s/()-]/gi, '').trim();
+      const voucherClean = selectedVoucher.replace(/[^\w\s/()-]/gi, '').trim();
+
+      const pesan = `Halo Tugeek! Aku (${CONFIG.namaPacar}) udah selesai buka web Get Well Soon-nya <3\n\n` +
+                    `- Kondisi sekarang: *${moodClean}*\n` +
+                    `- Kupon yang aku claim: *${voucherClean}*\n\n` +
+                    `Makasih ya udah dibikinin web gemes ini! ^_^`;
       
       const url = `https://wa.me/${CONFIG.nomorWA}?text=${encodeURIComponent(pesan)}`;
       window.open(url, '_blank');
