@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Well Soon, Woyoy! 💖</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Fredoka (Rounded Cute) & Space Mono (Resep Dokter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #fce7f3 0%, #ede9fe 50%, #fae8ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-mono-receipt {
+      font-family: 'Space Mono', monospace;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 20px 40px -15px rgba(219, 39, 119, 0.15);
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    /* Polaroid 3D Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Floating tap particle */
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-65px) scale(1.4); }
+    }
+    .tap-particle {
+      position: fixed;
+      pointer-events: none;
+      animation: floatUpFade 0.8s ease-out forwards;
+      z-index: 9999;
+      font-size: 1.5rem;
+    }
+
+    /* Efek Foto Terbang ke Atas & Makin Buram di Stage 6 */
+    @keyframes floatUpBlur {
+      0% {
+        transform: translateY(20vh) rotate(var(--rot-start)) scale(0.9);
+        opacity: 0;
+        filter: blur(0px);
+      }
+      15% {
+        opacity: 0.95;
+        filter: blur(0px);
+      }
+      55% {
+        opacity: 0.7;
+        filter: blur(3px);
+      }
+      100% {
+        transform: translateY(-120vh) rotate(var(--rot-end)) scale(1.12);
+        opacity: 0;
+        filter: blur(10px);
+      }
+    }
+    .floating-photo-item {
+      position: fixed;
+      bottom: -220px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUpBlur var(--dur) linear forwards;
+      background: white;
+      padding: 8px 8px 26px 8px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.22);
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-between p-4 sm:p-6 text-slate-700 relative">
+
+  <!-- CONTAINER UNTUK FOTO TERBANG (STAGE 6) -->
+  <div id="floating-photos-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- =========================================================
+       KONFIGURASI DATA (SUDAH SESUAI FOLDER ASSETS KAMU)
+       ========================================================= -->
+  <script>
+    const CONFIG = {
+      namaPacar: "Woyoy",
+      // Ganti dengan nomor WA kamu (awali dengan 62, tanpa tanda + atau 0)
+      nomorWA: "6281234567890", 
+      
+      // 2 Foto Polaroid di Stage 5
+      photos: [
+        {
+          src: "assets/images/ftw1.jpeg",
+          caption: "Favoritku ✨",
+          note: "Inget nggak pas hari ini? Cepet sembuh ya biar kita bisa jalan-jalan & foto-foto lagi kayak gini!"
+        },
+        {
+          src: "assets/images/ftw2.jpeg",
+          caption: "Partner Gabut 💖",
+          note: "Kalau kamu sakit, rasanya sepi banget. Jangan bandel, rajin minum air putih biar cepet sehat!"
+        }
+      ],
+
+      // 10 Foto Terbang Memburam di Stage 6
+      floatingPhotos: [
+        "assets/images/ftw1.jpeg",
+        "assets/images/ftw2.jpeg",
+        "assets/images/ftw3.jpeg",
+        "assets/images/ftw4.jpeg",
+        "assets/images/ftw5.jpeg",
+        "assets/images/ftw6.jpeg",
+        "assets/images/ftw7.jpeg",
+        "assets/images/ftw8.jpeg",
+        "assets/images/ftw9.jpeg",
+        "assets/images/ftw10.jpeg"
+      ],
+
+      // Path Video & Lagu Khusus Stage 6
+      videoSrc: "assets/videos/vdw.mp4",
+      videoCaption: "Ada sedikit penyemangat buat Woyoy biar langsung seger 🎥💕",
+      audioSrc: "assets/audio/auw.mpeg"
+    };
+  </script>
+
+  <!-- TOP HEADER: PROGRESS & HEALTH BAR -->
+  <header class="w-full max-w-lg flex items-center justify-between glass-card rounded-2xl px-4 py-3 mb-4 relative z-10">
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-pink-100 text-pink-600" id="stage-badge">
+        Stage 1 / 7
+      </span>
+      <button onclick="toggleSound()" id="sound-btn" class="text-xs bg-purple-100 hover:bg-purple-200 text-purple-700 px-2.5 py-1 rounded-full transition" title="Toggle Sound Effect & Lagu">
+        🔊 SFX: ON
+      </button>
+    </div>
+
+    <!-- Health Bar Hati -->
+    <div class="flex items-center gap-1" id="health-bar" title="Level Kesembuhan Woyoy">
+      <span class="text-lg transition-transform duration-300">❤️</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
+      <span class="text-lg transition-transform duration-300 opacity-30">❤️</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="w-full max-w-lg my-auto relative z-10">
+
+    <!-- ==========================================
+         PAGE 1: OPENING & TOMBOL KABUR
+         ========================================== -->
+    <section id="page-1" class="page-section active glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+      <div class="text-6xl mb-4 animate-float">🧸💊</div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-pink-600 mb-2">
+        Halo, <span class="pacar-name">Woyoy</span>!
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+        Katanya ada yang lagi tumbang & nggak enak badan nih? Sebelum buka paket penyemangat ini, janji dulu ya mau nurut dan cepet sembuh!
+      </p>
+
+      <div id="runaway-msg" class="h-6 text-xs font-semibold text-purple-600 mb-3 italic"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 min-h-[110px] relative">
+        <button onclick="playPop(); goToPage(2)" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg shadow-pink-300/50 transform active:scale-95 transition z-10">
+          Siap! Mau Sembuh 💖
+        </button>
+
+        <button id="btn-kabur" onmouseover="moveRunawayBtn()" onclick="moveRunawayBtn()" class="px-5 py-3 rounded-2xl bg-slate-200 text-slate-600 font-medium text-sm transition-all duration-200">
+          Males Ah, Mau Bandel 😝
+        </button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PAGE 2: MOOD & SYMPTOM CHECK-IN
+         ========================================== -->
+    <section id="page-2" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
+      <div class="text-5xl mb-3">🩺💭</div>
+      <h2 class="text-xl sm:text-2xl font-bold text-purple-700 mb-1">
+        Gimana rasanya sekarang?
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-500 mb-5">
+        Pilih yang paling ngewakilin kondisi <span class="pacar-name">Woyoy</span> detik ini:
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <button onclick="selectMood(this, 'Sakit Perut 😣', 'Sini rebahan dulu, jangan makan yang pedes-pedes atau asem dulu ya. Biar Tugeek yang urusin!')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+          😣 Sakit Perut
+        </button>
+        <button onclick="selectMood(this, 'Pusing Banget 😵‍💫', 'Merem dulu sebentar, jauh-jauh dari layar HP abis ini. Sini aku pijitin kepalanya~')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+          😵‍💫 Pusing Banget
+        </button>
+        <button onclick="selectMood(this, 'Udah Lumayan Seger 🩹', 'Nah gitu dong! Pertahanin ya, jangan lupa minum air putih hangat yang banyak.')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+          🩹 Udah Lumayan
+        </button>
+        <button onclick="selectMood(this, 'Kangen Tugeek ❤️', 'Padahal barengan tiap hari lho, masih aja kangen! Sini peluk dulu~ 🥰')" class="mood-btn p-3.5 rounded-2xl border-2 border-pink-200 bg-white/80 hover:border-pink-400 text-sm font-semibold text-slate-700 transition">
+          ❤️ Kangen Tugeek
+        </button>
+      </div>
+
+      <div id="mood-response" class="hidden bg-pink-50 border border-pink-200 rounded-2xl p-3.5 text-sm text-pink-700 font-medium mb-5"></div>
+
+      <button id="btn-next-2" disabled onclick="playPop(); goToPage(3)" class="w-full py-3.5 rounded-2xl bg-slate-300 text-slate-500 font-semibold transition cursor-not-allowed">
+        Pilih Dulu Ya 👆
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PAGE 3: TAP USAP KEPALA & PIJIT (MINI GAME)
+         ========================================== -->
+    <section id="page-3" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
+      <h2 class="text-xl sm:text-2xl font-bold text-pink-600 mb-1">
+        Terapi Usap Kepala & Pijit! 💆‍♂️✨
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-500 mb-5">
+        Tap karakter di bawah berkali-kali sampai energi sembuhnya penuh 100%!
+      </p>
+
+      <div class="my-4 flex flex-col items-center justify-center">
+        <button id="tap-character" onclick="handleCareTap(event)" class="w-32 h-32 rounded-full bg-gradient-to-tr from-pink-200 to-purple-200 border-4 border-white shadow-xl flex items-center justify-center text-6xl transform active:scale-90 transition cursor-pointer">
+          🥺
+        </button>
+        <span class="text-xs text-purple-600 font-semibold mt-3" id="tap-hint">Tap aku! (0 / 15)</span>
+      </div>
+
+      <div class="w-full bg-pink-100 rounded-full h-4 p-0.5 mb-6 overflow-hidden border border-pink-200">
+        <div id="care-progress-bar" class="bg-gradient-to-r from-pink-500 to-purple-500 h-full rounded-full transition-all duration-200" style="width: 0%"></div>
+      </div>
+
+      <button id="btn-next-3" disabled onclick="playPop(); goToPage(4)" class="w-full py-3.5 rounded-2xl bg-slate-300 text-slate-500 font-semibold transition cursor-not-allowed">
+        Penuhin Dulu Energinya 🔒
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PAGE 4: RESEP KLINIK TUGEEK
+         ========================================== -->
+    <section id="page-4" class="page-section glass-card rounded-3xl p-6 sm:p-8">
+      <div class="bg-[#fffdf7] border-2 border-dashed border-slate-300 rounded-2xl p-5 font-mono-receipt text-xs sm:text-sm text-slate-700 shadow-inner mb-6">
+        <div class="border-b-2 border-slate-300 pb-3 mb-3 flex justify-between items-start">
+          <div>
+            <p class="font-bold text-base text-pink-600">KLINIK TUGEEK</p>
+            <p class="text-[11px] text-slate-500">Spesialis Mengobati Sakit Perut & Pusing</p>
+          </div>
+          <span class="text-2xl">⚕️</span>
+        </div>
+
+        <div class="space-y-1.5 mb-4 text-xs">
+          <p><span class="font-bold">PASIEN   :</span> <span class="pacar-name">Woyoy</span></p>
+          <p><span class="font-bold">DIAGNOSIS:</span> Kurang Peluk & Kecapekan</p>
+          <p><span class="font-bold">STATUS   :</span> Butuh Perhatian Ekstra</p>
+        </div>
+
+        <div class="border-t border-b border-slate-300 py-3 my-3 space-y-2">
+          <p class="font-bold text-purple-700">R/ RESEP WAJIB:</p>
+          <p>1. Kurangin Main Handphone (Biar Pusingnya Hilang!)</p>
+          <p>2. Rajin Minum Air Putih (Jangan Sampai Dehidrasi!)</p>
+          <p>3. Tidur Cukup (Dilarang Begadang)</p>
+          <p>4. Jangan Melawan Tugeek (Harus Nurut!)</p>
+        </div>
+
+        <p class="text-[11px] text-rose-500 font-bold">
+          *PANTANGAN: Dilarang ngambek, dilarang minum es & makan pedes dulu, dilarang sok kuat!
+        </p>
+      </div>
+
+      <button onclick="playPop(); goToPage(5)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition">
+        Siap Laksanakan Dok! 🫡➔
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PAGE 5: MEMORY POLAROID (KLIK UNTUK BALIK)
+         ========================================== -->
+    <section id="page-5" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
+      <h2 class="text-xl sm:text-2xl font-bold text-purple-700 mb-1">
+        Penyemangat Buat Kamu 📸
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-500 mb-5">
+        Coba tap fotonya buat baca pesan rahasia di baliknya!
+      </p>
+
+      <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <!-- Di-render otomatis dari CONFIG.photos -->
+      </div>
+
+      <button onclick="playPop(); goToPage(6)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition">
+        Lihat Kejutan Berikutnya 🎥➔
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PAGE 6: VIDEO AUTOPLAY + LAGU TETAP NYALA + FOTO TERBANG
+         ========================================== -->
+    <section id="page-6" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
+      <h2 class="text-xl sm:text-2xl font-bold text-pink-600 mb-1">
+        Biar Senyum Dulu! 🎬💖
+      </h2>
+      <p id="video-caption-text" class="text-xs sm:text-sm text-slate-500 mb-4">
+        Ada sedikit penyemangat buat Woyoy biar langsung seger 🎥💕
+      </p>
+
+      <div class="rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-slate-900 mb-5">
+        <video id="couple-video" controls playsinline loop muted class="w-full max-h-[340px] object-contain mx-auto">
+          <source src="assets/videos/vdw.mp4" type="video/mp4">
+          Browser kamu tidak mendukung pemutar video.
+        </video>
+      </div>
+
+      <!-- Audio Lagu Khusus Stage 6 -->
+      <audio id="stage6-audio" loop>
+        <source src="assets/audio/auw.mpeg" type="audio/mpeg">
+      </audio>
+
+      <button onclick="playCelebration(); goToPage(7)" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition">
+        Ambil Hadiah Sembuh 🎁➔
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PAGE 7: KUPON MANJA & LAPOR WHATSAPP
+         ========================================== -->
+    <section id="page-7" class="page-section glass-card rounded-3xl p-6 sm:p-8 text-center">
+      <div class="text-4xl mb-2">🎟️💝</div>
+      <h2 class="text-xl sm:text-2xl font-bold text-purple-700 mb-1">
+        Kupon Manja Khusus <span class="pacar-name">Woyoy</span>
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-500 mb-4">
+        Pilih satu kupon di bawah ini, nanti langsung otomatis terkirim ke WhatsApp-ku!
+      </p>
+
+      <div class="space-y-3 mb-6 text-left">
+        <!-- Kupon 1 -->
+        <div onclick="claimVoucher(this, 'Kupon Jajan Makanan/Minuman Favorit Pas Sembuh 🍜🧋')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-pink-300 bg-pink-50/80 hover:bg-pink-100/80 transition flex items-center justify-between">
+          <div>
+            <p class="font-bold text-pink-700 text-sm">🍜 Kupon Jajan Bebas</p>
+            <p class="text-xs text-slate-600">Bebas minta dibeliin makanan favorit pas udah sehat!</p>
+          </div>
+          <span class="voucher-badge text-xs font-bold px-3 py-1 rounded-full bg-pink-500 text-white">PILIH</span>
+        </div>
+
+        <!-- Kupon 2 -->
+        <div onclick="claimVoucher(this, 'Kupon Ditemenin Main Roblox / Nonton Seharian 🎮🍿')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-purple-300 bg-purple-50/80 hover:bg-purple-100/80 transition flex items-center justify-between">
+          <div>
+            <p class="font-bold text-purple-700 text-sm">🎮 Kupon Ditemenin Full</p>
+            <p class="text-xs text-slate-600">Ditemenin main Roblox, ngobrol, atau nonton bareng.</p>
+          </div>
+          <span class="voucher-badge text-xs font-bold px-3 py-1 rounded-full bg-purple-500 text-white">PILIH</span>
+        </div>
+
+        <!-- Kupon 3 -->
+        <div onclick="claimVoucher(this, 'Kupon Pijat & Usap Kepala Sepuasnya 💆‍♂️💖')" class="voucher-card cursor-pointer p-4 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/80 hover:bg-amber-100/80 transition flex items-center justify-between">
+          <div>
+            <p class="font-bold text-amber-700 text-sm">💆‍♂️ Kupon Manja Maksimal</p>
+            <p class="text-xs text-slate-600">Gratis pijat pundak & usap kepala.</p>
+          </div>
+          <span class="voucher-badge text-xs font-bold px-3 py-1 rounded-full bg-amber-500 text-white">PILIH</span>
+        </div>
+      </div>
+
+      <button onclick="sendToWhatsApp()" class="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-lg shadow-emerald-300/50 flex items-center justify-center gap-2 transition transform active:scale-95">
+        <span>Kirim Laporan & Kupon ke Tugeek 💬</span>
+      </button>
+
+      <button onclick="goToPage(1)" class="mt-4 text-xs text-slate-400 hover:text-pink-500 underline">
+        Ulangi dari awal ↺
+      </button>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-4 text-center text-xs text-slate-500 relative z-10">
+    Dibuat khusus penuh cinta buat <span class="font-semibold text-pink-600 pacar-name">Woyoy</span> 💖
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT INTERAKTIF, LAGU, & FOTO TERBANG
+       ========================================================= -->
+  <script>
+    let currentPage = 1;
+    const totalPages = 7;
+    let selectedMood = "Belum dipilih";
+    let selectedVoucher = "Kupon Peluk & Pijit Tugeek 💖";
+    let tapCount = 0;
+    const maxTaps = 15;
+    let soundEnabled = true;
+    let floatingInterval = null;
+    let photoIndexCounter = 0;
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playTone(freq, type, duration, delay = 0) {
+      if (!soundEnabled) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration);
+    }
+
+    function playPop() {
+      playTone(520, 'sine', 0.12, 0);
+      playTone(780, 'sine', 0.15, 0.06);
+    }
+
+    function playBoing() {
+      playTone(300, 'triangle', 0.12, 0);
+      playTone(220, 'triangle', 0.15, 0.08);
+    }
+
+    function playCelebration() {
+      playTone(523.25, 'sine', 0.15, 0);
+      playTone(659.25, 'sine', 0.15, 0.1);
+      playTone(783.99, 'sine', 0.15, 0.2);
+      playTone(1046.50, 'sine', 0.35, 0.3);
+      confetti({
+        particleCount: 70,
+        spread: 65,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-btn').innerText = soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+      const audioEl = document.getElementById('stage6-audio');
+      if (!soundEnabled) {
+        audioEl.pause();
+      } else if (currentPage === 6) {
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    // Spawner Foto Terbang Memburam (Ukuran Lebih Besar: 130px - 185px)
+    function spawnFloatingPhoto() {
+      const layer = document.getElementById('floating-photos-layer');
+      if (!layer || CONFIG.floatingPhotos.length === 0) return;
+
+      const src = CONFIG.floatingPhotos[photoIndexCounter % CONFIG.floatingPhotos.length];
+      photoIndexCounter++;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'floating-photo-item';
+
+      const leftPos = Math.random() * 82; // 0% - 82%
+      const size = Math.floor(Math.random() * 55) + 130; // 130px - 185px
+      const duration = (Math.random() * 4) + 8; // 8s - 12s
+      const rotStart = Math.floor(Math.random() * 26) - 13;
+      const rotEnd = rotStart + (Math.random() > 0.5 ? 18 : -18);
+
+      wrapper.style.left = `${leftPos}%`;
+      wrapper.style.width = `${size}px`;
+      wrapper.style.setProperty('--dur', `${duration}s`);
+      wrapper.style.setProperty('--rot-start', `${rotStart}deg`);
+      wrapper.style.setProperty('--rot-end', `${rotEnd}deg`);
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.className = 'w-full aspect-square object-cover rounded-lg';
+      img.onerror = () => wrapper.remove();
+
+      wrapper.appendChild(img);
+      layer.appendChild(wrapper);
+
+      setTimeout(() => {
+        wrapper.remove();
+      }, duration * 1000);
+    }
+
+    function startFloatingPhotos() {
+      stopFloatingPhotos();
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => spawnFloatingPhoto(), i * 400);
+      }
+      floatingInterval = setInterval(spawnFloatingPhoto, 750);
+    }
+
+    function stopFloatingPhotos() {
+      if (floatingInterval) {
+        clearInterval(floatingInterval);
+        floatingInterval = null;
+      }
+      const layer = document.getElementById('floating-photos-layer');
+      if (layer) layer.innerHTML = '';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.pacar-name').forEach(el => el.innerText = CONFIG.namaPacar);
+      document.getElementById('video-caption-text').innerText = CONFIG.videoCaption;
+      
+      const videoEl = document.getElementById('couple-video');
+      const audioEl = document.getElementById('stage6-audio');
+      
+      videoEl.querySelector('source').src = CONFIG.videoSrc;
+      videoEl.muted = true;
+      videoEl.load();
+
+      audioEl.querySelector('source').src = CONFIG.audioSrc;
+      audioEl.volume = 0.75;
+      audioEl.load();
+
+      videoEl.addEventListener('play', () => {
+        if (soundEnabled && audioEl.paused) {
+          audioEl.play().catch(() => {});
+        }
+      });
+
+      const grid = document.getElementById('polaroid-grid');
+      grid.innerHTML = CONFIG.photos.map((photo, idx) => `
+        <div class="flip-card perspective-1000 h-64 cursor-pointer" onclick="this.classList.toggle('flipped'); playPop()">
+          <div class="flip-card-inner shadow-md">
+            <div class="flip-card-front bg-white p-2.5 flex flex-col justify-between border border-pink-100">
+              <div class="w-full h-48 rounded-xl overflow-hidden bg-pink-50 flex items-center justify-center">
+                <img src="${photo.src}" alt="${photo.caption}" onerror="this.src='https://placehold.co/400x400/fce7f3/db2777?text=Foto+Kita+${idx+1}'" class="w-full h-full object-cover" />
+              </div>
+              <p class="text-xs font-bold text-slate-600 mt-1">${photo.caption} <span class="text-[10px] font-normal text-pink-400">(Tap!)</span></p>
+            </div>
+            <div class="flip-card-back bg-gradient-to-br from-pink-100 to-purple-100 p-5 flex flex-col items-center justify-center border-2 border-pink-200">
+              <span class="text-2xl mb-2">💌</span>
+              <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">${photo.note}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    });
+
+    function goToPage(pageNum) {
+      const videoEl = document.getElementById('couple-video');
+      const audioEl = document.getElementById('stage6-audio');
+
+      if (currentPage === 6) {
+        videoEl.pause();
+        audioEl.pause();
+        audioEl.currentTime = 0;
+        stopFloatingPhotos();
+      }
+
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`page-${pageNum}`).classList.add('active');
+      currentPage = pageNum;
+
+      if (pageNum === 6) {
+        startFloatingPhotos();
+        videoEl.currentTime = 0;
+        videoEl.play().catch(err => console.log("Video autoplay dicegah browser:", err));
+        if (soundEnabled) {
+          audioEl.play().catch(err => console.log("Audio autoplay dicegah browser:", err));
+        }
+      }
+
+      document.getElementById('stage-badge').innerText = `Stage ${pageNum} / ${totalPages}`;
+
+      const hearts = document.querySelectorAll('#health-bar span');
+      const activeHearts = Math.ceil((pageNum / totalPages) * 5);
+      hearts.forEach((h, index) => {
+        if (index < activeHearts) {
+          h.classList.remove('opacity-30');
+          h.classList.add('scale-110');
+        } else {
+          h.classList.add('opacity-30');
+          h.classList.remove('scale-110');
+        }
+      });
+
+      if (pageNum === 7) {
+        playCelebration();
+      }
+    }
+
+    const runawayTexts = [
+      "Eits nggak bisa! Harus sembuh! 😝",
+      "Tombolnya rusak, pencet yang pink aja~",
+      "Nggak boleh bandel woyyy! 😤",
+      "Wlee nggak kena! Pencet 'Siap' dong 💖",
+      "Aku bilangin dokter cinta lho!"
+    ];
+    function moveRunawayBtn() {
+      playBoing();
+      const btn = document.getElementById('btn-kabur');
+      const msg = document.getElementById('runaway-msg');
+      const randomX = Math.floor(Math.random() * 140) - 70;
+      const randomY = Math.floor(Math.random() * 70) - 35;
+      btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      msg.innerText = runawayTexts[Math.floor(Math.random() * runawayTexts.length)];
+    }
+
+    function selectMood(btnEl, moodTitle, responseText) {
+      playPop();
+      selectedMood = moodTitle;
+
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        b.classList.remove('border-pink-500', 'bg-pink-100', 'ring-2', 'ring-pink-300');
+      });
+      btnEl.classList.add('border-pink-500', 'bg-pink-100', 'ring-2', 'ring-pink-300');
+
+      const respBox = document.getElementById('mood-response');
+      respBox.innerText = responseText;
+      respBox.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('btn-next-2');
+      nextBtn.disabled = false;
+      nextBtn.innerText = "Lanjut ke Terapi ✨➔";
+      nextBtn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition cursor-pointer";
+    }
+
+    function handleCareTap(e) {
+      if (tapCount >= maxTaps) return;
+      tapCount++;
+      playTone(400 + (tapCount * 30), 'sine', 0.1);
+
+      const emojis = ['💖', '✨', '🌸', '💊', '🥰'];
+      const particle = document.createElement('div');
+      particle.className = 'tap-particle';
+      particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      particle.style.left = `${e.clientX - 12}px`;
+      particle.style.top = `${e.clientY - 12}px`;
+      document.body.appendChild(particle);
+      setTimeout(() => particle.remove(), 800);
+
+      const pct = Math.min(100, Math.round((tapCount / maxTaps) * 100));
+      document.getElementById('care-progress-bar').style.width = `${pct}%`;
+      document.getElementById('tap-hint').innerText = `Energi Sembuh: ${pct}% (${tapCount}/${maxTaps})`;
+
+      const charEl = document.getElementById('tap-character');
+      if (tapCount < 5) charEl.innerText = "🥺";
+      else if (tapCount < 10) charEl.innerText = "😊";
+      else if (tapCount < 15) charEl.innerText = "🥰";
+      else {
+        charEl.innerText = "🤩";
+        document.getElementById('tap-hint').innerText = "Yeay! Energi sembuh penuh 100%! 🎉";
+        playCelebration();
+
+        const nextBtn = document.getElementById('btn-next-3');
+        nextBtn.disabled = false;
+        nextBtn.innerText = "Buka Resep Dokter 🩺➔";
+        nextBtn.className = "w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold shadow-lg transition cursor-pointer";
+      }
+    }
+
+    function claimVoucher(cardEl, voucherName) {
+      playPop();
+      selectedVoucher = voucherName;
+
+      document.querySelectorAll('.voucher-card').forEach(c => {
+        c.classList.remove('ring-4', 'ring-pink-400', 'bg-white');
+        c.querySelector('.voucher-badge').innerText = "PILIH";
+      });
+
+      cardEl.classList.add('ring-4', 'ring-pink-400', 'bg-white');
+      cardEl.querySelector('.voucher-badge').innerText = "DIPILIH ✓";
+    }
+
+    function sendToWhatsApp() {
+      playCelebration();
+      const pesan = `Halo Tugeek! Aku (${CONFIG.namaPacar}) udah selesai buka web Get Well Soon-nya 💖\n\n` +
+                    `• Kondisi sekarang: *${selectedMood}*\n` +
+                    `• Kupon yang aku claim: *${selectedVoucher}*\n\n` +
+                    `Makasih ya udah dibikinin web gemes ini! 🥰`;
+      
+      const url = `https://wa.me/${CONFIG.nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
